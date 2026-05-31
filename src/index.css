@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+body {
+  font-family: var(--font-sans);
+  background-color: #050505;
+  background-image: radial-gradient(circle at 50% 0%, #2a2210 0%, #050505 80%);
+  color: #e5e5e5;
+  min-height: 100vh;
+}
+
+.serif-text {
+  font-family: var(--font-serif);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.markdown-body h1 {
+  font-size: 2.2em;
+  font-weight: 700;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #E2C073;
+}
+
+.markdown-body h2 {
+  font-size: 1.6em;
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: #E2C073;
+}
+
+.markdown-body h3 {
+  font-size: 1.3em;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.5em;
+  color: #cccccc;
+}
+
+.markdown-body p {
+  margin-bottom: 1.2em;
+  line-height: 1.6;
+  color: #b3b3b3;
+}
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+  color: #b3b3b3;
+}
+
+.markdown-body li {
+  margin-bottom: 0.5em;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: #E2C073;
+}

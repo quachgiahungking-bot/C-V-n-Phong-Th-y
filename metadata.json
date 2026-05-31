@@ -1,0 +1,6 @@
+{
+  "name": "THEKINGGEMS",
+  "description": "Cố vấn phong thủy đá quý dựa trên ngày tháng năm sinh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
