@@ -1,0 +1,48 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+    
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    match /users/{userId} {
+      function isValidUser(data) {
+         return data.keys().hasAll(['email', 'createdAt']) &&
+                data.email is string && data.email.size() <= 200 &&
+                data.createdAt is number;
+      }
+    
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidUser(incoming()) && incoming().createdAt == request.time.toMillis();
+      allow update: if isSignedIn() && request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'dob', 'gender', 'goal', 'updatedAt']);
+    }
+
+    match /users/{userId}/consultations/{consultationId} {
+      function isValidConsultation(data) {
+        return data.keys().hasAll(['userId', 'result', 'createdAt']) &&
+               data.userId is string && data.userId.size() <= 128 && data.userId == request.auth.uid &&
+               data.result is string && data.result.size() <= 50000 &&
+               data.createdAt is number;
+      }
+      
+      allow get, list: if isSignedIn() && request.auth.uid == userId;
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidConsultation(incoming()) && incoming().createdAt == request.time.toMillis();
+    }
+  }
+}
