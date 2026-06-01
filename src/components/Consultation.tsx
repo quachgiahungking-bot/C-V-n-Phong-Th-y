@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Markdown from 'react-markdown';
-import { Sparkles, Loader2, Gem, Share2, Copy, Facebook, Instagram, Video, Share } from 'lucide-react';
+import { Sparkles, Loader2, Gem, Share2, Copy, Facebook, Instagram, Video, Share, Download } from 'lucide-react';
 import { ConsultationResult, Gemstone } from '../types';
 import { auth, db } from '../lib/firebase';
 import { collection, addDoc, doc, setDoc } from 'firebase/firestore';
@@ -46,7 +46,10 @@ export function Consultation() {
         body: JSON.stringify({ name, dob, gender, goal })
       });
       
-      if (!res.ok) throw new Error("Gặp lỗi trong quá trình phân tích.");
+      if (!res.ok) {
+         const errData = await res.json().catch(() => ({}));
+         throw new Error(errData.details || errData.error || "Gặp lỗi trong quá trình phân tích.");
+      }
       
       const data: ConsultationResult = await res.json();
 
@@ -60,7 +63,7 @@ export function Consultation() {
       }
     } catch (err: any) {
       console.error(err);
-      setError('Hệ thống đang quá tải. Vui lòng thử lại sau.');
+      setError(err.message || 'Hệ thống đang quá tải. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }

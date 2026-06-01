@@ -6,6 +6,7 @@ import { RubyVIP } from './components/RubyVIP';
 import { Scanner } from './components/Scanner';
 import { VideoAI } from './components/VideoAI';
 import { GemstoneMap } from './components/GemstoneMap';
+import { DailyHoroscope } from './components/DailyHoroscope';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -19,7 +20,7 @@ function HomeLanding({ setActiveTab }: { setActiveTab: (t: string) => void }) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-10"
+        className="relative z-10 w-full"
       >
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DC143C]/30 bg-[#DC143C]/5 text-[#DC143C] text-xs font-bold uppercase tracking-widest mb-8">
            <Sparkles size={14} /> AI Feng Shui Master
@@ -36,10 +37,12 @@ function HomeLanding({ setActiveTab }: { setActiveTab: (t: string) => void }) {
 
         <button 
           onClick={() => setActiveTab('CONSULT')}
-          className="bg-white text-black hover:bg-[#E2C073] px-8 py-4 rounded-full font-bold uppercase tracking-[0.2em] text-sm flex items-center gap-3 transition-all mx-auto group shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(226,192,115,0.3)]"
+          className="bg-white text-black hover:bg-[#E2C073] px-8 py-4 rounded-full font-bold uppercase tracking-[0.2em] text-sm flex items-center gap-3 transition-all mx-auto group shadow-[0_0_30px_rgba(255,255,255,0.1)] hover:shadow-[0_0_40px_rgba(226,192,115,0.3)] mb-16"
         >
            Khai Mở Bản Mệnh <ArrowRight className="group-hover:translate-x-1 transition-transform" size={18}/>
         </button>
+
+        <DailyHoroscope />
       </motion.div>
     </div>
   );
